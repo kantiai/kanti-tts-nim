@@ -7,7 +7,7 @@
 ## Install
 
 ```sh
-nimble install https://github.com/kantiai/kanti-tts-nim
+nimble install kanti_tts
 ```
 
 It needs Nim 2.0 or later and a C compiler.

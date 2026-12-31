@@ -10,9 +10,9 @@ jobs:
       - uses: jiro4989/setup-nim-action@v2
         with: {nim-version: stable}
       - run: nimble test -y
-      - name: Install from GitHub and speak
+      - name: Install from the Nimble list and speak
         run: |
           mkdir "$RUNNER_TEMP/app" && cd "$RUNNER_TEMP/app"
-          nimble install -y https://github.com/kantiai/kanti-tts-nim
+          nimble refresh -y && nimble install -y kanti_tts
           printf 'import kanti_tts\nwavToFile("Your coffee is ready.", "kanti.wav")\n' > hello.nim
           nim c -r hello.nim && ls -l kanti.wav
