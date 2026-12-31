@@ -12,7 +12,7 @@ jobs:
       - run: nimble test -y
       - name: Install from GitHub and speak
         run: |
-          nimble install -y https://github.com/kantiai/kanti-tts-nim
           mkdir "$RUNNER_TEMP/app" && cd "$RUNNER_TEMP/app"
+          nimble install -y https://github.com/kantiai/kanti-tts-nim
           printf 'import kanti_tts\nwavToFile("Your coffee is ready.", "kanti.wav")\n' > hello.nim
           nim c -r hello.nim && ls -l kanti.wav
