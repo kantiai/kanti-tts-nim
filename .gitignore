@@ -1,0 +1,5 @@
+nimcache/
+*.wav
+test/test_kanti
+nimble.develop
+nimble.paths

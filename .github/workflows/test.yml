@@ -1,0 +1,18 @@
+name: Test
+on: [push, workflow_dispatch]
+permissions: {contents: read}
+jobs:
+  nim:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, macos-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jiro4989/setup-nim-action@v2
+        with: {nim-version: stable}
+      - run: nimble test -y
+      - name: Install from GitHub and speak
+        run: |
+          nimble install -y https://github.com/kantiai/kanti-tts-nim
+          mkdir "$RUNNER_TEMP/app" && cd "$RUNNER_TEMP/app"
+          printf 'import kanti_tts\nwavToFile("Your coffee is ready.", "kanti.wav")\n' > hello.nim
+          nim c -r hello.nim && ls -l kanti.wav
